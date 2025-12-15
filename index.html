@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Crown Hair Studio – Abuja Luxury Hair Salon</title>
+  <style>
+    :root{
+      --bg: #f7f4f0; /* soft ivory */
+      --paper: #ffffff;
+      --text: #1b1b1b;
+      --muted: #6b6b6b;
+      --gold: #c89f3a;
+      --gold-dark: #a0741a;
+      --accent: #e6c07e;
+      --green: #1fae58;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;color:var(--text);background:var(--bg)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Layout helpers */
+    .container{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+    .section{padding:72px 0}
+    .section + .section{border-top:1px solid #eee}
+
+    /* NAVBAR */
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter: saturate(1.2) blur(4px);border-bottom:1px solid #eee}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg, #d9b37a 0%, #c88b2b 60%, #f0e0c0 100%);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+    .brand-name{font-weight:700;letter-spacing:.2px}
+    nav{display:flex;gap:14px;flex-wrap:wrap}
+    .ghost{background:transparent;border:0;padding:8px 12px;border-radius:6px;cursor:default;opacity:.8}
+    .ghost:hover{opacity:.95}
+    /* HERO */
+    .hero{position:relative;display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center}
+    .hero-copy{padding:40px 0}
+    .tag{display:inline-block;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #e5d8b7;color:#8c6b14;font-weight:600;
+      box-shadow:0 4px 12px rgba(0,0,0,.04);font-size:12px;letter-spacing:.4px}
+    h1{font-size: clamp(28px, 4vw, 48px);line-height:1.08;margin:12px 0 14px;font-weight:800}
+    .sub{color:var(--muted);font-size: clamp(14px, 1.6vw, 18px);max-width:60ch}
+    .cta{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+    .btn{padding:14px 22px;border-radius:10px;border:1px solid #e6d9b8;background:#fff;font-weight:700;cursor:default;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+    .btn.primary{background: #111; color:#fff; border-color: #111;}
+    .btn.secondary{background: #fff; color:#111; border:1px solid #e6d6a0}
+    .hero-visual{width:100%;height:420px;overflow:hidden;border-radius:18px;position:relative;background:#f3f0ea}
+    .hero-visual img{width:100%;height:100%;object-fit:cover}
+
+    /* SECTIONS */
+    h2{font-size:clamp(22px,3vw,28px);margin:0 0 12px;font-weight:800}
+    p{line-height:1.6;color:#555}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .card{background:#fff;border-radius:14px;padding:20px 20px;box-shadow:0 10px 20px rgba(0,0,0,.05);border:1px solid #eee}
+    .icon{width:28px;height:28px;margin-right:10px;vertical-align:middle;}
+
+    /* SERVICES */
+    .services{display:grid;grid-template-columns:repeat(3, 1fr);gap:22px}
+    .service{padding:18px;border-radius:12px;border:1px solid #eee;background:#fff;}
+    .service h3{font-size:16px;margin:8px 0 6px}
+    .service p{color:#666;font-size:13px}
+
+    /* EXPERIENCE */
+    .exper{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+
+    /* WHY US / TESTIMONIALS / FAQ */
+    .why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .why-item{padding:14px;background:#fff;border-radius:12px;border:1px solid #eee}
+
+    .testimonials{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+    .quote{padding:16px;background:#fff;border:1px solid #eee;border-radius:12px}
+    blockquote{margin:0;font-style:normal}
+
+    details{border:1px solid #eee;border-radius:10px;padding:12px 14px;margin:6px 0;background:#fff}
+    summary{font-weight:700;cursor:pointer}
+    summary::-webkit-details-marker{display:none}
+
+    /* FOOTER */
+    footer{background:#fff;border-top:1px solid #eee;padding:40px 0;margin-top:40px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+    .socials{display:flex;gap:12px}
+
+    /* FLOATING WHATSAPP BUTTON (region Africa) */
+    .wa-fab{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25D366;border:0;box-shadow:0 8px 18px rgba(0,0,0,.15);cursor:default;display:flex;align-items:center;justify-content:center;z-index:99}
+    .wa-fab:hover{transform:translateY(-1px);}
+    .wa-fab svg{width:26px;height:26px}
+    /* Responsive */
+    @media (max-width: 1024px){
+      .hero{grid-template-columns:1fr;gap:20px}
+      .hero-visual{height:360px}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .exper{grid-template-columns:1fr}
+      .why{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:1fr 1fr}
+      .footer-grid{grid-template-columns:1fr;}
+      .wa-fab{right:14px;bottom:14px}
+    }
+    @media (max-width: 600px){
+      .services{grid-template-columns:1fr}
+      .testimonials{grid-template-columns:1fr}
+      .hero-copy{padding:20px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating WhatsApp Button (Africa) -->
+  <button class="wa-fab" aria-label="Chat with Velvet Crown on WhatsApp" title="WhatsApp: https://wa.me/2340000000000" style="color:#fff;">
+    <!-- WhatsApp Icon -->
+    <svg viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 3a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9h.6l1.94 3.3c.23.4.82.47 1.12.16.3-.31.21-.77-.18-1l-2.04-2.43A9.02 9.02 0 0 0 12 3Zm-3 9a3 3 0 1 1 6 0c0 1.65-1.35 3-3 3-1.66 0-3-1.35-3-3Z"/>
+    </svg>
+  </button>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo" aria-label=" Velvet Crown Logo"></div>
+        <div class="brand-name" style="font-size:16px;letter-spacing:.6px">Velvet Crown Hair Studio</div>
+      </div>
+      <nav aria-label="Primary">
+        <button class="ghost" type="button" aria-label="Home">Home</button>
+        <button class="ghost" type="button" aria-label="About">About</button>
+        <button class="ghost" type="button" aria-label="Services">Services</button>
+        <button class="ghost" type="button" aria-label="Experience">Experience</button>
+        <button class="ghost" type="button" aria-label="Why Us">Why Us</button>
+        <button class="ghost" type="button" aria-label="Testimonials">Testimonials</button>
+        <button class="ghost" type="button" aria-label="FAQ">FAQ</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="section" style="padding-top:40px;padding-bottom:0;background:linear-gradient(180deg, #fff 0%, #fffefc 60%, #fff 100%);">
+    <div class="container hero" aria-label="Hero">
+      <div class="hero-copy">
+        <span class="tag">Abuja Luxury • Hair Artistry</span>
+        <h1>Where Luxury Hair Meets Timeless Beauty</h1>
+        <p class="sub">Meet our internationally trained stylists who combine precision cuts, color artistry, and bridal styling with personalized luxury care. Velvet Crown Hair Studio delivers modern, red-carpet ready looks tailored to your personality and occasion—crafted in an elegant Abuja setting.</p>
+        <div class="cta">
+          <button class="btn primary" type="button" aria-label="Book Your Appointment">Book Your Appointment</button>
+          <button class="btn secondary" type="button" aria-label="View Our Services">View Our Services</button>
+          <!-- Messaging option alongside primary CTA (non-functional placeholder) -->
+          <button class="btn" type="button" aria-label="WhatsApp Contact" title="WhatsApp: https://wa.me/2340000000000">WhatsApp</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Hero visual">
+        <img src="https://im.runware.ai/image/ws/2/ii/d6512a8e-0b4f-4a02-98d6-3a03be70a26f.jpg" alt="Luxurious salon interior with gold accents and velvet seating in Abuja" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about" aria-label="About Velvet Crown">
+    <div class="container grid-2" style="align-items:center;gap:28px;">
+      <div>
+        <h2>Our Passion for Hair Artistry</h2>
+        <p> Velvet Crown Hair Studio was born from a love of hair as an art form and a commitment to luxurious, personalized care. Our team blends advanced techniques with unwavering attention to detail to create looks that feel timelessly elegant. We believe every client deserves a transformative experience—from in-depth consultations to post-service guidance—within a serene, opulent space in the heart of Abuja.
+        </p>
+        <p>Our expert stylists specialize in modern cuts, color artistry, restorative treatments, and bridal styling, with a focus on healthy hair and customized outcomes. We curate premium products and provide curated aftercare to keep your look flawless beyond your visit.</p>
+      </div>
+      <div>
+        <img src="https://im.runware.ai/image/ws/2/ii/37b6a01c-6907-416c-8897-7570ee0e74cb.jpg" alt="Diverse clients enjoying a premium salon experience" style="border-radius:12px;border:1px solid #eee;"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services" aria-label="Services">
+    <div class="container">
+      <h2>Our Services</h2>
+      <p style="color:#666;max-width:60ch">From precision cuts to color artistry and bridal styling, Velvet Crown delivers a suite of premium services designed to elevate your look and confidence.</p>
+      <div class="services" style="margin-top:18px;">
+        <div class="service">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:#333;font-weight:700"><svg class="icon" viewBox="0 0 24 24" fill="#c89f3a" xmlns="http://www.w3.org/2000/svg"><path d="M7 17c-1.1 0-2-.9-2-2V8h2v7h7v3H7zM19 7h-3V4h-2v3H9v2h5v7h2V9h3V7z"/></svg>Precision Cuts & Styling</div>
+          <p>Sharp, contemporary silhouettes crafted to flatter your features and lifestyle.</p>
+        </div>
+        <div class="service">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:#333;font-weight:700"><svg class="icon" viewBox="0 0 24 24" fill="#c89f3a" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3 6 6 1-4.5 4.5 1 6-5.5-3-5.5 3 1-6L3 9l6-1 3-6z"/></svg>Luxury Hair Coloring & Balayage</div>
+          <p>Color artistry with seamless blends and multi-dimensional tones.</p>
+        </div>
+        <div class="service">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:#333;font-weight:700"><svg class="icon" viewBox="0 0 24 24" fill="#c89f3a" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l3 6 7 1-5 4 1 7-6-3-6 3 1-7-5-4 7-1z"/></svg>Hair Treatments & Restoration</div>
+          <p>Targeted therapies to renew strength, hydration, and shine.</p>
+        </div>
+        <div class="service">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:#333;font-weight:700"><svg class="icon" viewBox="0 0 24 24" fill="#c89f3a" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l3 6 6 1-4.5 4.5 1 6-5.5-3-5.5 3 1-6L3 9l9-6z"/></svg>Bridal & Event Styling</div>
+          <p>Custom looks for ceremonies, shoots, and red-carpet moments.</p>
+        </div>
+        <div class="service">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;color:#333;font-weight:700"><svg class="icon" viewBox="0 0 24 24" fill="#c89f3a" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16v2H4V7zm0 4h10v2H4v-2zm0 4h16v2H4v-2z"/></svg>Protective & Natural Styling</div>
+          <p>Healthy-hair approaches for textured and natural textures with care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISUAL / EXPERIENCE -->
+  <section class="section" id="experience" aria-label="Visual Experience">
+    <div class="container exper">
+      <div>
+        <h2>Calm, Elegant In-Salon Experience</h2>
+        <p>Our environment blends quiet luxury with professional precision. Expect attentive consultations, premium products, and a serene space designed for comfort and confidence—from arrival to final reveal.</p>
+      </div>
+      <div>
+        <img src="https://im.runware.ai/image/ws/2/ii/11d15489-f73b-4ff3-a5ef-11dc365cd911.jpg" alt="Calm in-salon experience with premium products and attentive stylists" />
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section" id="why-us" aria-label="Why Choose Us">
+    <div class="container">
+      <h2>Why Velvet Crown?</h2>
+      <div class="why" style="margin-top:12px;">
+        <div class="why-item">Award-winning stylists</div>
+        <div class="why-item">Premium products only</div>
+        <div class="why-item">Personalized consultations</div>
+        <div class="why-item">Relaxing luxury environment</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials" aria-label="Testimonials">
+    <div class="container">
+      <h2>What Clients Say</h2>
+      <div class="testimonials" style="margin-top:8px;">
+        <div class="quote"><blockquote>Absolutely the best salon experience I’ve ever had. My hair has never looked better.</blockquote></div>
+        <div class="quote"><blockquote>Professional, luxurious, and welcoming. They truly understand hair.</blockquote></div>
+        <div class="quote"><blockquote>I trusted them for my wedding hair and it was flawless.</blockquote></div>
+      </div>
+      <div class="testimonials" style="margin-top:8px;">
+        <div class="quote"><blockquote>The attention to detail and care is unmatched.</blockquote></div>
+        <div class="quote"><blockquote>Worth every penny. This is my forever salon.</blockquote></div>
+        <div class="quote" aria-label="Testimonials placeholder"><blockquote>—</blockquote></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-label="FAQ">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="grid-2" style="gap:20px;margin-top:6px;">
+        <details><summary>Do I need to book an appointment in advance?</summary><p>Yes, especially for bridal styling and color appointments. We recommend scheduling ahead to ensure availability with your preferred stylist.</p></details>
+        <details><summary>What hair types do you specialize in?</summary><p>We work with all textures and levels of processing, from straight to highly textured hair, including protective styling methods.</p></details>
+        <details><summary>Do you offer bridal or event packages?</summary><p>Yes. We tailor bridal packages to your wedding timeline, venue, and look, including trial sessions and on-site styling options if requested.</p></details>
+        <details><summary>What products do you use in the salon?</summary><p>We use premium, salon-grade brands known for performance and hair health. Our team will recommend products suited to your hair needs.</p></details>
+      </div>
+      <div class="grid-2" style="gap:20px;margin-top:14px;">
+        <details><summary>Can I get a consultation before booking?</summary><p>Absolutely. A confidential consultation helps us plan the best approach for your goals.</p></details>
+        <details><summary>How long do appointments usually take?</summary><p>Depending on the service, appointments range from 60 to 240 minutes. A stylist will provide an estimated timeline during your consult.</p></details>
+        <details><summary>Do you offer aftercare advice for my hair?</summary><p>Yes. We provide tailored aftercare guidance to maintain results between visits.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="cta" aria-label="Call to Action" style="background:#fff;">
+    <div class="container" style="text-align:left;">
+      <h2>Experience Hair at Its Finest</h2>
+      <p style="color:#666;max-width:60ch">Book your appointment today and begin your journey to exquisite hair that radiates confidence and grace.</p>
+      <div class="cta" style="margin-top:12px;">
+        <button class="btn primary" type="button" aria-label="Book an Appointment Today">Book an Appointment Today</button>
+        <button class="btn" type="button" aria-label="WhatsApp Consultation" title="WhatsApp: https://wa.me/2340000000000">WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid" aria-label="Footer">
+      <div>
+        <h3 style="margin:0 0 8px;font-size:18px">Velvet Crown Hair Studio</h3>
+        <p style="color:#666;">Abuja, Nigeria</p>
+        <p style="color:#666;">Mon–Sat: 9:00–19:00</p>
+      </div>
+      <div>
+        <strong>Location</strong>
+        <p style="color:#666;margin:6px 0 0;">Within high-end retail boulevard, central to the business district.</p>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <p style="color:#666;margin:6px 0 0;">Phone: +234 000 0000</p>
+        <p style="color:#666;margin:6px 0 0;">Email: info@ VelvetCrown.afr</p>
+        <div class="socials" style="margin-top:8px">
+          <span aria-label="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:#f1f1f1">IG</span>
+          <span aria-label="Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:#f1f1f1">FB</span>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;color:#999;font-size:13px">
+      <span>made with ❤️ by adorrable.dev</span>
+      <span>© Velvet Crown Hair Studio</span>
+    </div>
+  </footer>
+
+  <!-- Imagery used in sections (for reference in code generation) -->
+  <noscript>
+    <!-- Images are loaded as part of the visual design; if JS is disabled, the visuals rely on static placeholders above. -->
+  </noscript>
+</body>
+</html>
